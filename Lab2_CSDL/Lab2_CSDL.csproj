@@ -109,6 +109,7 @@
     <Content Include="Images\User.gif" />
     <Content Include="Images\User_Deactive.gif" />
     <Content Include="Images\view.gif" />
+    <Content Include="js\NhanVien.js" />
     <Content Include="qlNhanVien.aspx" />
     <Content Include="qlPhongBan.aspx" />
     <Content Include="Web.config" />

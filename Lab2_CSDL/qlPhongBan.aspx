@@ -35,7 +35,7 @@
           <asp:Panel ID="Panel2" runat="server" CssClass="panel">
               <asp:GridView ID="gvNhanVien" Width="100%" runat="server" AutoGenerateColumns="False" DataKeyNames="MaNV" DataSourceID="dsNhanVien" BackColor="White" BorderColor="#CCCCCC" BorderStyle="None" BorderWidth="1px" CellPadding="3" EmptyDataText="Không có nhân viên ">
                   <Columns>
-                      <asp:BoundField DataField="MaNV" HeaderText="Mã nhân viên" InsertVisible="False" ReadOnly="True" SortExpression="MaNV" />
+                        <asp:BoundField DataField="MaNV" HeaderText="Mã nhân viên" InsertVisible="False" ReadOnly="True" SortExpression="MaNV" />
                       <asp:BoundField DataField="HoNV" HeaderText="Họ nhân viên" SortExpression="HoNV" />
                       <asp:BoundField DataField="TenNV" HeaderText="Tên nhân viên" SortExpression="TenNV" />
                       <asp:CheckBoxField DataField="Phai" HeaderText="Phái" SortExpression="Phai" />
@@ -56,31 +56,11 @@
               </asp:GridView>
         </asp:Panel>
 
-        <asp:SqlDataSource ID="dsPhongBan" runat="server" ConnectionString="<%$ ConnectionStrings:QLNhanVienConnectionString %>" SelectCommand="SELECT * FROM [Phong]"></asp:SqlDataSource>
-        <asp:SqlDataSource ID="dsNhanVien" runat="server" ConnectionString="<%$ ConnectionStrings:QLNhanVienConnectionString %>" SelectCommand="SELECT * FROM [NhanVien] WHERE ([MaPhong] = @MaPhong)" DeleteCommand="DELETE FROM [NhanVien] WHERE [MaNV] = @MaNV" InsertCommand="INSERT INTO [NhanVien] ([HoNV], [TenNV], [Phai], [NgaySinh], [NoiSinh], [MaPhong]) VALUES (@HoNV, @TenNV, @Phai, @NgaySinh, @NoiSinh, @MaPhong)" UpdateCommand="UPDATE [NhanVien] SET [HoNV] = @HoNV, [TenNV] = @TenNV, [Phai] = @Phai, [NgaySinh] = @NgaySinh, [NoiSinh] = @NoiSinh, [MaPhong] = @MaPhong WHERE [MaNV] = @MaNV">
-            <DeleteParameters>
-                <asp:Parameter Name="MaNV" Type="Int32" />
-            </DeleteParameters>
-            <InsertParameters>
-                <asp:Parameter Name="HoNV" Type="String" />
-                <asp:Parameter Name="TenNV" Type="String" />
-                <asp:Parameter Name="Phai" Type="Boolean" />
-                <asp:Parameter DbType="Date" Name="NgaySinh" />
-                <asp:Parameter Name="NoiSinh" Type="String" />
-                <asp:Parameter Name="MaPhong" Type="Int32" />
-            </InsertParameters>
+        <asp:SqlDataSource ID="dsPhongBan" runat="server" ConnectionString="<%$ ConnectionStrings:QLNhanVienConnectionString2 %>" SelectCommand="SELECT * FROM [Phong]"></asp:SqlDataSource>
+        <asp:SqlDataSource ID="dsNhanVien" runat="server" ConnectionString="<%$ ConnectionStrings:QLNhanVienConnectionString2 %>" SelectCommand="SELECT * FROM [NhanVien] WHERE ([MaPhong] = @MaPhong)">
             <SelectParameters>
                 <asp:ControlParameter ControlID="ddlPhongBan" Name="MaPhong" PropertyName="SelectedValue" Type="Int32" />
             </SelectParameters>
-            <UpdateParameters>
-                <asp:Parameter Name="HoNV" Type="String" />
-                <asp:Parameter Name="TenNV" Type="String" />
-                <asp:Parameter Name="Phai" Type="Boolean" />
-                <asp:Parameter DbType="Date" Name="NgaySinh" />
-                <asp:Parameter Name="NoiSinh" Type="String" />
-                <asp:Parameter Name="MaPhong" Type="Int32" />
-                <asp:Parameter Name="MaNV" Type="Int32" />
-            </UpdateParameters>
         </asp:SqlDataSource>
     </form>
 </body>
