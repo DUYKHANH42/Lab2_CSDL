@@ -38,7 +38,11 @@
                         <asp:BoundField DataField="MaNV" HeaderText="Mã nhân viên" InsertVisible="False" ReadOnly="True" SortExpression="MaNV" />
                       <asp:BoundField DataField="HoNV" HeaderText="Họ nhân viên" SortExpression="HoNV" />
                       <asp:BoundField DataField="TenNV" HeaderText="Tên nhân viên" SortExpression="TenNV" />
-                      <asp:CheckBoxField DataField="Phai" HeaderText="Phái" SortExpression="Phai" />
+                        <asp:TemplateField HeaderText="Phái" SortExpression="Phai">
+                        <ItemTemplate>
+                            <%# (Eval("Phai").ToString() == "True") ? "Nam" : "Nữ" %>
+                        </ItemTemplate>
+                       </asp:TemplateField>
                       <asp:BoundField DataField="NgaySinh" HeaderText="Ngày sinh" SortExpression="NgaySinh" DataFormatString="{0:dd/MM/yyyy}" />
                       <asp:BoundField DataField="NoiSinh" HeaderText="Nơi sinh" SortExpression="NoiSinh" />
                       <asp:BoundField DataField="MaPhong" HeaderText="Mã phòng" SortExpression="MaPhong" />

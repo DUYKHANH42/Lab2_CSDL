@@ -8,8 +8,8 @@
         cancelButtonText: 'Huỷ'
     }).then((result) => {
         if (result.isConfirmed) {
-            btn.onclick = null; // bỏ chặn
-            btn.click();        // cho GridView xử lý Delete
+            btn.onclick = null; 
+            btn.click();        
         }
     });
 
